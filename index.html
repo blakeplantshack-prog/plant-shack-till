@@ -258,8 +258,6 @@ table{width:100%;border-collapse:collapse}
     <div class="brand">The Plant Shack <small>Till</small></div>
     <nav class="tabs" role="tablist" id="tabs">
       <button role="tab" data-view="till" aria-selected="true">Till</button>
-      <button role="tab" data-view="stickers" aria-selected="false">Stickers</button>
-      <button role="tab" data-view="inv" aria-selected="false">Invoices</button>
       <button role="tab" data-view="prices" aria-selected="false">Setup</button>
       <button role="tab" data-view="eod" aria-selected="false">End of day</button>
       <button role="tab" data-view="rep" aria-selected="false">Reports</button>
@@ -897,7 +895,7 @@ function renderKeys(){
     key('Previous sales','prev',{cls:'ghost span2'}), key('Receipt','receipt',{cls:'ghost span2',sub:'last sale'}),
     '<div class="sect">Pay</div>',
     key('$5','cash:5',{cls:'cash'}), key('$10','cash:10',{cls:'cash'}), key('$20','cash:20',{cls:'cash'}), key('$50','cash:50',{cls:'cash'}),
-    key('$100','cash:100',{cls:'cash'}), key('Exact cash','exact',{cls:'cash',sub:'no change'}), key('Invoice','account',{cls:'ghost',sub:'pay later'}), key('EFTPOS','eftpos',{color:'var(--c-eftpos)'})
+    key('$100','cash:100',{cls:'cash'}), key('Exact cash','exact',{cls:'cash',sub:'no change'}), key('EFTPOS','eftpos',{cls:'span2',color:'var(--c-eftpos)'})
   ].join('');
 }
 function act(a){
@@ -1115,7 +1113,7 @@ function renderPrices(){
     <td><input id="bd-${b.id}" data-b="${b.id}" data-f="dp" inputmode="decimal" value="${b.dp}"></td>
     <td>${b.src?`<span class="tag">${esc(b.src)}</span>`:'<span class="tag ex">Needs price</span>'}</td>
     <td><button class="btn sec" data-delb="${b.id}">Remove</button></td></tr>`).join('')}</tbody>`;
-  $('#codeTable').innerHTML=`<thead><tr><th>Code</th><th>Department</th><th>Name</th><th class="num">Price</th><th></th><th></th></tr></thead><tbody>${S.codes.map(c=>`<tr><td>${c.code}</td><td>${esc(catById(c.cat).name)}</td><td><input data-cn="${c.code}" maxlength="24" value="${esc(c.name||'')}" placeholder="No name"></td><td class="num">${money(c.price)}</td><td>${c.example?'<span class="tag ex">Example</span>':'<span class="tag">Yours</span>'}</td><td><button class="btn sec" data-reprint="${c.code}">Print stickers</button></td></tr>`).join('')}</tbody>`;
+  $('#codeTable').innerHTML=`<thead><tr><th>Code</th><th>Department</th><th>Name</th><th class="num">Price</th><th></th><th></th></tr></thead><tbody>${S.codes.map(c=>`<tr><td>${c.code}</td><td>${esc(catById(c.cat).name)}</td><td><input data-cn="${c.code}" maxlength="24" value="${esc(c.name||'')}" placeholder="No name"></td><td class="num">${money(c.price)}</td><td>${c.example?'<span class="tag ex">Example</span>':'<span class="tag">Yours</span>'}</td><td></td></tr>`).join('')}</tbody>`;
 }
 
 /* ---------- render: end of day ---------- */
